@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8"></meta>
+        <title>Digimon Fintech RPG</title>
+    </head>
+    <body>
+        <button id="attackBtn">Angriff (Zahklung ausfuhren)</button>
+        <div id="log"></div>
+
+        <script>
+            const log = (msg) => {
+                document.getElementById("log").innerHTML += msg + "<br>";
+            };
+
+            const digimon = {   name: "Agumon", hp: 20, atk: 5 };
+            const opponent = { name: "Wargreymon", hp: 120, atk: 50 };
+
+            async function performPayment() {
+                // Angriff = Zahlung. ausführen
+                log(`${digimon.name} greift an! Zahlung wird ausgeführt...`);
+                //Fiktiver API-Call (hier nur simuliert)
+                const paymentResponse = await fakeApiCall("payment", { amount: 10 });
+                log(`Zahlung erfolgreich: ${paymentResponse.status}`);
+                // Schaden berechnen
+                const damage = digimon.atk - opponent.def;
+                opponent.hp -= damage;
+                log(`${opponent.name} verliert ${damage} HP. Verbleibend: ${opponent.hp}`);
+
+                if(opponent.hp <= 0) {
+                    await receiveCashback();
+                }
+            }
+
+            async function receiveCashback() {
+                // Sieg = Cashback erhalten
+                log(`${opponent.name} ist besiegt! Cashback wird angefragt...`);
+                const cashbackResponse = await fakeApiCall("cashback", { amount: 2 });
+                log(`Cashback erhalten: ${cashbackResponse.amount} AUD`);
+            }
+
+            // Simulierte API-Funktion (statt echter Hello Clever API)
+            function fakeApiCall(endpoint, data) {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        if (endpoint === "payment") {
+                            resolve({ status: "OK", transactionId: "TX12345" });
+                        }
+                        if(endpoint === "cashback") {
+                            resolve({ status: "OK", amount: data.amount });
+                        }
+                    }, 1000)
+                });
+            }
+
+            document.getElementById("attackBtn").addEventListener("click", performPayment);
+        </script>
+    </body>
+</html>
